@@ -6,7 +6,7 @@
 
 ## 登入序號閘門（2026-11-17，比照訓練證書產生器）
 - 序號表：試算表「辦訓相關」（`1oXn9S2SjupP0o9eJrV-4c0f8o_Cs_ejL9CGCIBGT-LE`）分頁 **「課程招生海報產生器」**，表頭「序號／開始日期／結束日期」，選填「人數限制」「目前登入人數」「已登入裝置」。
-- **沒有自己的 Apps Script**：直接打訓練證書產生器那支綁定腳本（`政府補助認證產生器/training-certificate-generator/gas/Code.js`，部署 `AKfycbw2qz…kADHeIl`），請求帶 `sheet:'課程招生海報產生器'`（`app.js` 的 `LICENSE_SHEET`；驗證、背景重驗、release 都要帶）。後端本來就支援 `payload.sheet`，沒改後端。**改那支 GAS 時要記得這裡也在用**。
+- **沒有自己的 Apps Script**：直接打訓練證書產生器那支綁定腳本（`政府補助認證產生器/training-certificate-generator/gas/Code.js`，部署 `AKfycbw2qz…kADHeIl`），請求帶 `sheet:'課程招生海報產生器'`（`app.js` 的 `LICENSE_SHEET`；驗證、背景重驗、release 都要帶）。後端本來就支援 `payload.sheet`，沒改後端。**改那支 GAS 時要記得這裡也在用**（2026-11-23 起電子報 EDM 版型產生器也同樣用，分頁「電子報 EDM 版型產生器」）。
 - 前端複製自訓練證書：`#entryGate` 全螢幕擋住（列印時隱藏），開啟 fail-closed，登入後每 20 分鐘背景重驗（連線失敗／server_error 不上鎖）。localStorage `cpmEntrySerial`／`cpmEntryClientId`（刻意不用 `cpm.` 前綴，⚙ 清除全部資料不會登出）；登出在 ⚙「🔑 登入序號」。上方 `#licTop` 顯示到期日（剩 14 天內 `.soon` 變紅）。序號框可按 Enter 送出。
 - 免費試用序號 `FREE_SERIAL = 'FLf9M6zAX8pe'`（和訓練證書同一組字串，但這邊查的是本工具分頁那一列：2026-11-17 實測到 2027/5/17、人數上限 10）。停用改成 `''`，試算表那列一起處理。
 - 首訪警語改在第一次解鎖後才跳（`gateUnlock`）；分享連結 `#p=` 的人也要登入（閘門下仍會先套用分享內容）。
