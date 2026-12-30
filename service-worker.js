@@ -1,5 +1,5 @@
 // 加入主畫面＋離線可用。network-first＋同源快取備援，不快取跨網域請求。
-const CACHE_NAME = 'course-poster-maker-v9';
+const CACHE_NAME = 'course-poster-maker-v10';
 const SHELL_FILES = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const SHELL_FILES = [
   './render.js',
   './zip.js',
   './ai.js',
+  './ai-backup.js',
   './app.js',
   './manual.html',
   './manifest.json',
